@@ -33,7 +33,7 @@ def test_usn_configured():
 def test_optimize_memory(raw_df):
     """Verify memory downcasting and percentage calculation (>=40% reduction)."""
     df_opt, pct = wrangling_tasks.optimize_memory(raw_df)
-    
+
     assert isinstance(df_opt, pd.DataFrame), "optimize_memory must return a DataFrame"
     assert isinstance(pct, (int, float)), "Memory reduction must be a numeric percentage"
     assert len(df_opt) == len(raw_df), "Row count must remain identical"
@@ -52,7 +52,7 @@ def test_clean_and_impute(raw_df):
     cleaned = wrangling_tasks.clean_and_impute(raw_df)
 
     assert isinstance(cleaned, pd.DataFrame), "clean_and_impute must return a DataFrame"
-    
+
     # Check deduplication
     assert len(cleaned) == 1000, f"Expected 1000 rows after dropping duplicates, got {len(cleaned)}"
     assert cleaned.duplicated().sum() == 0, "Duplicate rows must be eliminated"
@@ -82,7 +82,7 @@ def test_build_device_pivot(raw_df):
     # Check index and columns
     expected_modes = {"ECO", "IDLE", "PERFORMANCE"}
     assert set(pivot.index).issubset(expected_modes), f"Index must be operating modes, got: {pivot.index}"
-    
+
     expected_statuses = {"ONLINE", "OFFLINE", "STANDBY", "ERROR"}
     assert set(pivot.columns).issubset(expected_statuses), f"Columns must be statuses, got: {pivot.columns}"
 
