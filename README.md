@@ -1,92 +1,77 @@
-﻿# ðŸš€ Data Science Club (DSC KLE) â€” Sprint Challenges 2026
-> **Official Monorepo Starter Template for Junior Recruits (1st-Year Growth Track & 2nd-Year Credit Track)**  
-> KLE Technological University, Hubballi â€¢ Lead: Sarosh Kumar â€¢ Faculty Coordinator: Prof. Sneha Madam
+﻿# ðŸ¼ Week 3 Sprint Challenge: Production Data Wrangling with Pandas at Scale
+> **Track**: Credit Track (2nd Year) & Growth Track (1st Year)  
+> **Sprint Period**: Monday, November 30, 2026 â€“ Monday, December 14, 2026  
+> **Deadline**: Monday, December 14, 2026 @ 11:59 PM IST  
+> **Submission Platform**: [DSC Nexus](https://dsc-nexus.onrender.com) (`/modules` â†’ Week 3)
 
 ---
 
-## ðŸ“Œ How This Repository Works
-This single repository is your **Data Science Portfolio** for the entire semester. Instead of managing multiple separate repositories, each weekly sprint will live here in organized sprint folders:
-
-```
-dsc-challenges-2026/
-â”œâ”€â”€ week-01-git-engineering/          â† Sprint 1: Git/GitHub Engineering & Core Python Fundamentals
-â”œâ”€â”€ week-02-numpy-vectorization/      â† Sprint 2: High-Performance Vectorized Computing with NumPy
-â”œâ”€â”€ week-03-pandas-wrangling/         â† Sprint 3: Production Data Wrangling with Pandas at Scale
-â”œâ”€â”€ week-04-exam-buffer-office-hours/ â† Sprint 4: Minor-2 Academic Pause & Pod Office Hours (Buffer)
-â”œâ”€â”€ week-05-exploratory-data-analysis/â† Sprint 5: Analytical Storytelling & Advanced Exploratory Data Analysis
-â””â”€â”€ week-06-enterprise-sql-pipelines/ â† Sprint 6: Enterprise SQL Pipelines & Odd Sem Final Showcase
-```
+## ðŸŽ¯ Learning Objectives
+1. **Memory Profiling & Downcasting**: Understand categorical encodings and numerical precision downcasting (`float64` $\to$ `float32`, `int64` $\to$ `int16`) to compress large datasets by 40%+ in memory.
+2. **Production Data Cleaning**: Safely handle real-world dirty data: duplicate records, mixed datetime formats, and uppercase normalization without breaking data pipelines.
+3. **Groupby-Aware Imputation**: Prevent data leakage by performing stateful, grouped imputations (forward-filling time-series per device and computing group medians).
+4. **Reshaping & Pivot Tables**: Construct multi-dimensional cross-tabulations and summary pivots for rapid executive reporting.
 
 ---
 
-## ðŸ› ï¸ Step 1: One-Time Local Setup (Week 1)
+## ðŸ“‹ Hands-On Challenge Tasks
 
-### 1. Fork this Repository
-Click the **Fork** button (top-right of this GitHub page) to create a copy under your personal GitHub profile:  
-`https://github.com/<your-github-username>/dsc-challenges-2026`
+### Task 1: Memory Optimization (`optimize_memory`)
+- Downcast `float64` columns (`'temperature'`, `'voltage'`) to `'float32'`.
+- Downcast `int64` column (`'error_code'`) to `'int16'`.
+- Convert low-cardinality string columns (`'status'`, `'operating_mode'`) to `'category'`.
+- Calculate and return `(optimized_dataframe, percentage_reduction)`. Must achieve $\ge 40\%$ reduction!
 
-### 2. Clone your Fork locally
-Open your terminal (PowerShell, Bash, or Zsh) and run:
+### Task 2: Cleaning & Groupby Imputation (`clean_and_impute`)
+- Parse `'timestamp'` into `datetime64` using `pd.to_datetime(df['timestamp'], format='mixed')`.
+- Normalize `'status'` to uppercase strings (e.g. `'online'` $\to$ `'ONLINE'`).
+- Drop all duplicate rows.
+- Impute missing `'temperature'` values using forward-fill (`ffill()`) within each `device_id` group, filling any leading NaNs with the overall temperature median.
+- Impute missing `'voltage'` values using the median voltage of each `device_id`.
+- Ensure 0 missing values remain across the entire dataset!
+
+### Task 3: Device Summary Pivot Table (`build_device_pivot`)
+- Construct a pivot table:
+  - **Index**: `'operating_mode'`
+  - **Columns**: `'status'`
+  - **Values**: `'temperature'`
+  - **Aggregation**: `'mean'` (rounded to 2 decimal places)
+  - Fill missing cells with `0.0`.
+
+---
+
+## ðŸ› ï¸ How to Test Your Work
+
+### Option A: Interactive Visual Self-Grader (Recommended)
 ```bash
-git clone https://github.com/<your-github-username>/dsc-challenges-2026.git
-cd dsc-challenges-2026
+# Run inside week-03-pandas-wrangling/
+python verify_submission.py
 ```
 
-### 3. Add Upstream Remote (To pull future weekly sprints)
+### Option B: Pytest Test Suite
 ```bash
-git remote add upstream https://github.com/saroshkumar-ops/dsc-challenges-2026.git
-git remote -v
-# You should see 'origin' (your fork) and 'upstream' (the club's master template)
+pytest test_wrangling.py -v
 ```
 
-### 4. Create a Virtual Environment & Install Dependencies
+---
+
+## ðŸš€ How to Submit
+
 ```bash
-# Python 3.10+ recommended
-python -m venv .venv
+# 1. Stage and commit your work
+git add .
+git commit -m "feat(week03): complete production pandas wrangling pipeline"
 
-# Activate on Windows PowerShell:
-.venv\Scripts\Activate.ps1
+# 2. Push to your personal GitHub fork
+git push origin main
 
-# Activate on Mac/Linux:
-source .venv/bin/activate
-
-# Install requirements
-pip install -r requirements.txt
+# 3. Submit your GitHub repository URL on DSC Nexus
+# https://dsc-nexus.onrender.com
 ```
 
 ---
 
-## âš¡ Weekly Workflow (Every Monday 5:00 PM)
-
-Whenever a new sprint is released on **DSC Nexus**:
-
-1. **Pull the newest sprint from upstream**:
-   ```bash
-   git pull upstream main
-   ```
-2. **Open the week's folder** (e.g., `cd week-01-git-engineering`).
-3. **Follow the instructions** in that week's `README.md`.
-4. **Run the local self-verification script** before submitting:
-   ```bash
-   python verify_submission.py
-   ```
-5. **Commit your work** with descriptive messages:
-   ```bash
-   git add .
-   git commit -m "feat(week01): complete project structure and metadata script"
-   git push origin main
-   ```
-6. **Submit your GitHub repo URL** on **DSC Nexus** (https://dsc-nexus.onrender.com) before Sunday 11:59 PM.
-
----
-
-## ðŸ›¡ï¸ Anti-Plagiarism & Authentic Learning Policy
-- **LLM Assistance (ChatGPT, Claude, Copilot)**: You are welcome to use AI as a tutor to explain syntax and compiler errors. However, all submissions require:
-  1. Passing local test assertions with your **unique student USN seed**.
-  2. A verified **Git commit history** showing genuine progression (not a single bulk copy-paste commit).
-  3. Personal written insight callouts.
-- Pod mentors review code quality, test results, and commit logs during Monday 5:00 PM sprint roll-calls.
-
----
-
-*Need help? Reach out to your assigned 3rd-year Pod Mentor or post in the DSC KLE Discord/WhatsApp group.*
+## ðŸ’¡ Recommended Learning Sources
+- **Keith Galli (freeCodeCamp)**: [Pandas Data Science Tutorial](https://www.youtube.com/watch?v=vmEHCJofslg)
+- **Corey Schafer**: [Pandas Playlist (Grouping, Aggregating, Cleaning)](https://www.youtube.com/watch?v=zyGfEC3JGEA&list=PL-osiE80TeTsWRelnMwandwnSX7LnKr88)
+- **Official Docs**: [Modern Pandas & Performance Best Practices](https://pandas.pydata.org/pandas-docs/stable/user_guide/scale.html)
